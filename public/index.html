@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedNotes Pro — BHMS Notes Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">
+      <div class="logo-icon">🩺</div>
+      <span class="logo-text">MedNotes Pro</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#admin">Admin</a></li>
+    </ul>
+    <button class="nav-btn" onclick="document.getElementById('notes').scrollIntoView({behavior:'smooth'})">
+      Browse Notes
+    </button>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+
+    <!-- Ambient light orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- Top content -->
+    <div class="hero-top-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        BHMS — Notes Portal
+      </div>
+      <h1 class="hero-title">
+        Your <span class="gradient-text">BHMS Notes</span><br>
+        All in <span class="gradient-text-2">One Place</span>
+      </h1>
+      <p class="hero-subtitle">
+        Access comprehensive, year-wise homoeopathic medical notes for BHMS 1st & 2nd year. Download PDFs instantly.
+      </p>
+      <div class="hero-buttons">
+        <a href="#notes" class="btn-primary">📚 Browse Notes</a>
+        <a href="#admin" class="btn-secondary">🔐 Owner Login</a>
+      </div>
+    </div>
+
+    <!-- ===== INTERACTIVE 3D MICROSCOPE ===== -->
+    <div class="illustration-stage" id="microscopeStage">
+      <div class="stage-glow"></div>
+      <div class="illustration-3d" id="microscope3d">
+        <svg viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="illu-svg">
+          <!-- Base plate -->
+          <ellipse cx="160" cy="395" rx="100" ry="18" fill="url(#baseGrad)" opacity="0.9"/>
+          <ellipse cx="160" cy="395" rx="70" ry="10" fill="rgba(0,212,255,0.08)"/>
+          <!-- Base body -->
+          <rect x="110" y="350" width="100" height="48" rx="8" fill="url(#bodyGrad)" stroke="rgba(0,212,255,0.25)" stroke-width="1.5"/>
+          <rect x="120" y="355" width="80" height="10" rx="3" fill="rgba(0,212,255,0.08)"/>
+          <!-- Stage platform -->
+          <rect x="95" y="310" width="130" height="14" rx="4" fill="url(#stageGrad)" stroke="rgba(123,47,247,0.2)" stroke-width="1"/>
+          <rect x="105" y="314" width="110" height="6" rx="2" fill="rgba(0,212,255,0.05)"/>
+          <!-- Slide -->
+          <rect x="130" y="302" width="60" height="10" rx="2" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.3)" stroke-width="0.8"/>
+          <!-- Arm (vertical pillar) -->
+          <rect x="145" y="120" width="30" height="195" rx="5" fill="url(#armGrad)" stroke="rgba(123,47,247,0.2)" stroke-width="1.5"/>
+          <!-- Arm shine -->
+          <rect x="150" y="130" width="6" height="170" rx="3" fill="rgba(255,255,255,0.04)"/>
+          <!-- Head / Nosepiece -->
+          <rect x="115" y="100" width="90" height="28" rx="10" fill="url(#headGrad)" stroke="rgba(0,212,255,0.25)" stroke-width="1.5"/>
+          <!-- Eyepiece tube -->
+          <rect x="145" y="38" width="30" height="68" rx="6" fill="url(#tubeGrad)" stroke="rgba(0,212,255,0.2)" stroke-width="1.5"/>
+          <rect x="150" y="42" width="5" height="58" rx="2" fill="rgba(255,255,255,0.03)"/>
+          <!-- Eyepiece top -->
+          <rect x="138" y="22" width="44" height="22" rx="8" fill="url(#eyepieceGrad)" stroke="rgba(0,212,255,0.35)" stroke-width="1.5"/>
+          <ellipse cx="160" cy="24" rx="16" ry="6" fill="rgba(0,212,255,0.15)" stroke="rgba(0,212,255,0.4)" stroke-width="1"/>
+          <!-- Objective lenses -->
+          <rect x="122" y="126" width="12" height="30" rx="4" fill="url(#lensGrad)" stroke="rgba(0,255,136,0.3)" stroke-width="1" transform="rotate(-15 128 126)"/>
+          <rect x="148" y="126" width="12" height="35" rx="4" fill="url(#lensGrad2)" stroke="rgba(0,212,255,0.4)" stroke-width="1"/>
+          <rect x="174" y="126" width="12" height="28" rx="4" fill="url(#lensGrad)" stroke="rgba(123,47,247,0.3)" stroke-width="1" transform="rotate(15 180 126)"/>
+          <!-- Focus knobs -->
+          <ellipse cx="108" cy="250" rx="14" ry="20" fill="url(#knobGrad)" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+          <ellipse cx="212" cy="250" rx="14" ry="20" fill="url(#knobGrad)" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+          <!-- Knob lines -->
+          <line x1="100" y1="245" x2="100" y2="255" stroke="rgba(0,212,255,0.15)" stroke-width="0.8"/>
+          <line x1="116" y1="245" x2="116" y2="255" stroke="rgba(0,212,255,0.15)" stroke-width="0.8"/>
+          <line x1="204" y1="245" x2="204" y2="255" stroke="rgba(0,212,255,0.15)" stroke-width="0.8"/>
+          <line x1="220" y1="245" x2="220" y2="255" stroke="rgba(0,212,255,0.15)" stroke-width="0.8"/>
+          <!-- Light source glow -->
+          <circle cx="160" cy="340" r="10" fill="rgba(0,212,255,0.15)"/>
+          <circle cx="160" cy="340" r="5" fill="rgba(0,212,255,0.4)"/>
+          <circle cx="160" cy="340" r="20" fill="none" stroke="rgba(0,212,255,0.06)" stroke-width="1">
+            <animate attributeName="r" values="20;30;20" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Eyepiece glow -->
+          <circle cx="160" cy="24" r="8" fill="rgba(0,212,255,0.08)">
+            <animate attributeName="r" values="8;14;8" dur="4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.3;0.1;0.3" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Gradients -->
+          <defs>
+            <linearGradient id="baseGrad" x1="60" y1="395" x2="260" y2="395">
+              <stop offset="0%" stop-color="rgba(20,20,40,0.9)"/>
+              <stop offset="50%" stop-color="rgba(30,30,60,0.9)"/>
+              <stop offset="100%" stop-color="rgba(20,20,40,0.9)"/>
+            </linearGradient>
+            <linearGradient id="bodyGrad" x1="110" y1="350" x2="210" y2="398">
+              <stop offset="0%" stop-color="rgba(25,25,50,0.95)"/>
+              <stop offset="100%" stop-color="rgba(15,15,35,0.95)"/>
+            </linearGradient>
+            <linearGradient id="stageGrad" x1="95" y1="310" x2="225" y2="324">
+              <stop offset="0%" stop-color="rgba(30,20,60,0.8)"/>
+              <stop offset="100%" stop-color="rgba(20,15,45,0.8)"/>
+            </linearGradient>
+            <linearGradient id="armGrad" x1="145" y1="120" x2="175" y2="315">
+              <stop offset="0%" stop-color="rgba(0,212,255,0.12)"/>
+              <stop offset="50%" stop-color="rgba(123,47,247,0.08)"/>
+              <stop offset="100%" stop-color="rgba(20,20,45,0.9)"/>
+            </linearGradient>
+            <linearGradient id="headGrad" x1="115" y1="100" x2="205" y2="128">
+              <stop offset="0%" stop-color="rgba(0,212,255,0.1)"/>
+              <stop offset="100%" stop-color="rgba(123,47,247,0.08)"/>
+            </linearGradient>
+            <linearGradient id="tubeGrad" x1="145" y1="38" x2="175" y2="106">
+              <stop offset="0%" stop-color="rgba(0,212,255,0.15)"/>
+              <stop offset="100%" stop-color="rgba(30,30,60,0.8)"/>
+            </linearGradient>
+            <linearGradient id="eyepieceGrad" x1="138" y1="22" x2="182" y2="44">
+              <stop offset="0%" stop-color="rgba(0,212,255,0.18)"/>
+              <stop offset="100%" stop-color="rgba(123,47,247,0.12)"/>
+            </linearGradient>
+            <linearGradient id="lensGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(0,255,136,0.15)"/>
+              <stop offset="100%" stop-color="rgba(0,255,136,0.03)"/>
+            </linearGradient>
+            <linearGradient id="lensGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(0,212,255,0.2)"/>
+              <stop offset="100%" stop-color="rgba(0,212,255,0.04)"/>
+            </linearGradient>
+            <linearGradient id="knobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(40,40,70,0.9)"/>
+              <stop offset="100%" stop-color="rgba(20,20,45,0.9)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <!-- Ground reflection -->
+        <div class="illu-reflection"></div>
+        <!-- Ground light pool -->
+        <div class="illu-light-pool"></div>
+      </div>
+      <!-- Floating particles around illustration -->
+      <div class="stage-particle sp-1"></div>
+      <div class="stage-particle sp-2"></div>
+      <div class="stage-particle sp-3"></div>
+      <div class="stage-particle sp-4"></div>
+      <div class="stage-particle sp-5"></div>
+      <div class="stage-particle sp-6"></div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" id="stat-notes">0</div>
+        <div class="stat-label">Total Notes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="stat-subjects">13</div>
+        <div class="stat-label">Subjects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Years</div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+      <span class="scroll-text">Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item">Anatomy <span>✦</span></div>
+      <div class="marquee-item">Physiology <span>✦</span></div>
+      <div class="marquee-item">Biochemistry <span>✦</span></div>
+      <div class="marquee-item">Homoeopathic Pharmacy <span>✦</span></div>
+      <div class="marquee-item">Organon of Medicine <span>✦</span></div>
+      <div class="marquee-item">Pathology <span>✦</span></div>
+      <div class="marquee-item">Forensic Medicine <span>✦</span></div>
+      <div class="marquee-item">Materia Medica <span>✦</span></div>
+      <div class="marquee-item">Surgery <span>✦</span></div>
+      <div class="marquee-item">Repertory <span>✦</span></div>
+      <div class="marquee-item">Practice of Medicine <span>✦</span></div>
+      <div class="marquee-item">Obs & Gynae <span>✦</span></div>
+      <div class="marquee-item">Anatomy <span>✦</span></div>
+      <div class="marquee-item">Physiology <span>✦</span></div>
+      <div class="marquee-item">Biochemistry <span>✦</span></div>
+      <div class="marquee-item">Homoeopathic Pharmacy <span>✦</span></div>
+      <div class="marquee-item">Organon of Medicine <span>✦</span></div>
+      <div class="marquee-item">Pathology <span>✦</span></div>
+      <div class="marquee-item">Forensic Medicine <span>✦</span></div>
+      <div class="marquee-item">Materia Medica <span>✦</span></div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTES SECTION ==================== -->
+  <section id="notes" class="section-with-illustration">
+    <!-- Interactive Stethoscope -->
+    <div class="section-illustration stethoscope-illust" id="stethoscopeStage">
+      <div class="illustration-3d" id="stethoscope3d">
+        <svg viewBox="0 0 280 380" fill="none" xmlns="http://www.w3.org/2000/svg" class="illu-svg steth-svg">
+          <!-- Chest piece -->
+          <circle cx="140" cy="300" r="42" fill="url(#chestGrad)" stroke="rgba(255,45,117,0.25)" stroke-width="2"/>
+          <circle cx="140" cy="300" r="28" fill="rgba(255,45,117,0.06)" stroke="rgba(255,45,117,0.15)" stroke-width="1.5"/>
+          <circle cx="140" cy="300" r="14" fill="rgba(255,45,117,0.12)" stroke="rgba(255,45,117,0.3)" stroke-width="1"/>
+          <circle cx="140" cy="300" r="5" fill="rgba(255,45,117,0.3)"/>
+          <!-- Glow pulse -->
+          <circle cx="140" cy="300" r="42" fill="none" stroke="rgba(255,45,117,0.08)" stroke-width="1.5">
+            <animate attributeName="r" values="42;55;42" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Tubing - left -->
+          <path d="M115 275 Q70 220 70 150 Q70 80 105 50" stroke="rgba(0,212,255,0.2)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M115 275 Q70 220 70 150 Q70 80 105 50" stroke="rgba(0,212,255,0.06)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <!-- Tubing - right -->
+          <path d="M165 275 Q210 220 210 150 Q210 80 175 50" stroke="rgba(123,47,247,0.2)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M165 275 Q210 220 210 150 Q210 80 175 50" stroke="rgba(123,47,247,0.06)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <!-- Ear tips -->
+          <ellipse cx="100" cy="42" rx="12" ry="16" fill="url(#earGrad)" stroke="rgba(0,212,255,0.3)" stroke-width="1.5" transform="rotate(-10 100 42)"/>
+          <ellipse cx="180" cy="42" rx="12" ry="16" fill="url(#earGrad2)" stroke="rgba(123,47,247,0.3)" stroke-width="1.5" transform="rotate(10 180 42)"/>
+          <ellipse cx="100" cy="38" rx="6" ry="4" fill="rgba(0,212,255,0.2)"/>
+          <ellipse cx="180" cy="38" rx="6" ry="4" fill="rgba(123,47,247,0.2)"/>
+          <!-- Headband -->
+          <path d="M105 50 Q140 25 175 50" stroke="rgba(255,255,255,0.08)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Tube pulse animation -->
+          <circle cx="70" cy="150" r="3" fill="rgba(0,212,255,0.4)">
+            <animate attributeName="cy" values="250;100;250" dur="4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="210" cy="150" r="3" fill="rgba(123,47,247,0.4)">
+            <animate attributeName="cy" values="250;100;250" dur="4s" repeatCount="indefinite" begin="0.5s"/>
+            <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite" begin="0.5s"/>
+          </circle>
+          <defs>
+            <radialGradient id="chestGrad" cx="140" cy="300" r="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,45,117,0.08)"/>
+              <stop offset="100%" stop-color="rgba(30,20,50,0.9)"/>
+            </radialGradient>
+            <linearGradient id="earGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(0,212,255,0.15)"/>
+              <stop offset="100%" stop-color="rgba(20,20,50,0.8)"/>
+            </linearGradient>
+            <linearGradient id="earGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(123,47,247,0.15)"/>
+              <stop offset="100%" stop-color="rgba(20,20,50,0.8)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="illu-reflection steth-reflection"></div>
+        <div class="illu-light-pool steth-pool"></div>
+      </div>
+    </div>
+
+    <div class="section-header reveal">
+      <span class="section-tag blue">📚 Notes Library</span>
+      <h2 class="section-title">Browse by <span class="gradient-text">Subject</span></h2>
+      <p class="section-subtitle">Select your year and click on a subject to view & download available notes</p>
+    </div>
+
+    <div class="semester-tabs reveal">
+      <button class="sem-tab active" data-sem="1st" onclick="switchSemester('1st')">📗 BHMS 1st Year</button>
+      <button class="sem-tab" data-sem="2nd" onclick="switchSemester('2nd')">📘 BHMS 2nd Year</button>
+    </div>
+
+    <div class="subjects-grid" id="subjectsGrid"></div>
+  </section>
+
+  <!-- ==================== ADMIN ==================== -->
+  <section id="admin">
+    <div class="section-header reveal">
+      <span class="section-tag pink">🔐 Admin Zone</span>
+      <h2 class="section-title">Owner <span class="gradient-text-2">Dashboard</span></h2>
+      <p class="section-subtitle">Upload and manage notes (Owner access only)</p>
+    </div>
+
+    <div class="admin-section reveal">
+      <div class="admin-login" id="adminLogin">
+        <h3>🔐 Owner Login</h3>
+        <p>Enter your admin password to manage notes</p>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-input" id="adminPassword" placeholder="Enter admin password">
+        </div>
+        <button class="btn-upload" onclick="adminLogin()">Unlock Dashboard</button>
+      </div>
+
+      <div class="upload-form" id="uploadForm">
+        <div class="admin-login">
+          <h3 style="margin-bottom: 1.5rem;">📤 Upload New Notes</h3>
+          <div class="form-group">
+            <label>Year</label>
+            <select class="form-select" id="uploadSem">
+              <option value="1st">BHMS 1st Year</option>
+              <option value="2nd">BHMS 2nd Year</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select class="form-select" id="uploadSubject"></select>
+          </div>
+          <div class="form-group">
+            <label>Note Title</label>
+            <input type="text" class="form-input" id="uploadTitle" placeholder="e.g., Chapter 3 — Organon Aphorisms 1-30">
+          </div>
+          <div class="form-group">
+            <label>PDF File</label>
+            <div class="file-upload-area" id="dropZone">
+              <div class="upload-icon">📄</div>
+              <p>Drag & drop your PDF here or click to browse</p>
+              <input type="file" id="fileInput" accept=".pdf">
+              <div class="file-name" id="fileName"></div>
+            </div>
+          </div>
+          <button class="btn-upload" id="uploadBtn" onclick="uploadNote()">🚀 Upload Note</button>
+          <div class="admin-notes-list" id="adminNotesList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notes Side Panel -->
+  <div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+  <div class="notes-panel" id="notesPanel">
+    <div class="panel-header">
+      <div class="panel-title" id="panelTitle">Notes</div>
+      <button class="panel-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-text">
+      Shivam Maheshwari
+    </p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
