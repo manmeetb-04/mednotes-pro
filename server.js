@@ -7,6 +7,9 @@ const app = express();
 const PORT = 3000;
 const OWNER_PASSWORD = 'shivam@admin2024';
 
+const uploadsDir = path.join(__dirname, 'public/uploads');
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+
 app.use(express.json());
 app.use(express.static('public'));
 app.use('/uploads', express.static('public/uploads'));
