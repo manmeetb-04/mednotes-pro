@@ -2,17 +2,21 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const cloudinary = require('cloudinary').v2;
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const OWNER_PASSWORD = 'shivam@admin2024';
 
-const uploadsDir = path.join(__dirname, 'public/uploads');
-if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+// Cloudinary config
+cloudinary.config({
+  cloud_name: 'e7b5cggz',
+  api_key: '167581137176165',
+  api_secret: 'UByKLifICxkWtGTuS03iDKUSCxE'
+});
 
 app.use(express.json());
 app.use(express.static('public'));
-app.use('/uploads', express.static('public/uploads'));
 
 const subjects = {
   '1st': [
@@ -45,13 +49,8 @@ function saveDB(db) {
   fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
 }
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, 'public/uploads/'),
-  filename: (req, file, cb) => {
-    const sanitized = file.originalname.replace(/[^a-zA-Z0-9.\-_]/g, '_');
-    cb(null, Date.now() + '-' + sanitized);
-  }
-});
+// Use memory storage — file goes straight to Cloudinary, nothing saved to disk
+const storage = multer.memoryStorage();
 const upload = multer({
   storage,
   fileFilter: (req, file, cb) => {
@@ -77,34 +76,60 @@ app.post('/api/auth', (req, res) => {
   res.json({ success: req.body.password === OWNER_PASSWORD });
 });
 
-app.post('/api/upload', upload.single('pdf'), (req, res) => {
+app.post('/api/upload', upload.single('pdf'), async (req, res) => {
   if (req.body.password !== OWNER_PASSWORD) {
-    if (req.file) fs.unlinkSync(req.file.path);
     return res.status(403).json({ error: 'Unauthorized' });
   }
-  const db = loadDB();
-  const note = {
-    id: Date.now().toString(),
-    title: req.body.title,
-    semester: req.body.semester,
-    subject: req.body.subject,
-    filename: req.file.filename,
-    originalName: req.file.originalname,
-    size: req.file.size,
-    uploadedAt: new Date().toISOString()
-  };
-  db.notes.push(note);
-  saveDB(db);
-  res.json({ success: true, note });
+
+  try {
+    // Upload buffer directly to Cloudinary
+    const result = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          resource_type: 'raw',
+          folder: 'mednotes',
+          public_id: Date.now() + '_' + req.file.originalname.replace(/[^a-zA-Z0-9.\-_]/g, '_'),
+          use_filename: false,
+        },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        }
+      );
+      stream.end(req.file.buffer);
+    });
+
+    const db = loadDB();
+    const note = {
+      id: Date.now().toString(),
+      title: req.body.title,
+      semester: req.body.semester,
+      subject: req.body.subject,
+      cloudinaryId: result.public_id,
+      downloadUrl: result.secure_url,
+      originalName: req.file.originalname,
+      size: req.file.size,
+      uploadedAt: new Date().toISOString()
+    };
+    db.notes.push(note);
+    saveDB(db);
+    res.json({ success: true, note });
+  } catch (err) {
+    console.error('Cloudinary upload error:', err);
+    res.status(500).json({ error: 'Upload failed: ' + err.message });
+  }
 });
 
-app.delete('/api/notes/:id', (req, res) => {
+app.delete('/api/notes/:id', async (req, res) => {
   if (req.body.password !== OWNER_PASSWORD) return res.status(403).json({ error: 'Unauthorized' });
   const db = loadDB();
   const note = db.notes.find(n => n.id === req.params.id);
   if (note) {
-    const filePath = path.join(__dirname, 'public/uploads', note.filename);
-    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+    try {
+      await cloudinary.uploader.destroy(note.cloudinaryId, { resource_type: 'raw' });
+    } catch (e) {
+      console.error('Cloudinary delete error:', e.message);
+    }
     db.notes = db.notes.filter(n => n.id !== req.params.id);
     saveDB(db);
   }
@@ -115,7 +140,7 @@ app.get('/api/stats', (req, res) => {
   const db = loadDB();
   res.json({
     totalNotes: db.notes.length,
-    totalSize: db.notes.reduce((sum, n) => sum + n.size, 0),
+    totalSize: db.notes.reduce((sum, n) => sum + (n.size || 0), 0),
     subjects: [...new Set(db.notes.map(n => n.subject))].length
   });
 });

@@ -182,7 +182,7 @@ async function openSubjectNotes(subjectId, name, icon) {
           <span>📦 ${formatSize(n.size)}</span>
           <span>📅 ${new Date(n.uploadedAt).toLocaleDateString()}</span>
         </div>
-        <a href="/uploads/${encodeURIComponent(n.filename)}" download="${escapeHtml(n.originalName)}" class="note-download">
+        <a href="${n.downloadUrl}" target="_blank" class="note-download">
           ⬇ Download PDF
         </a>
       </div>
